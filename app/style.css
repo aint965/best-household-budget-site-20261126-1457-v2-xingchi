@@ -36,7 +36,7 @@ small { font-size: 13px; }
 
 /* ---- top bar ---- */
 .topbar { background: var(--navy); color: #fff; border-bottom: 5px solid var(--amber); position: sticky; top: 0; z-index: 20; }
-.topbar-in { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.topbar-in { display: flex; align-items: center; gap: 12px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
 .brand-mark {
   width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center;
@@ -84,44 +84,51 @@ label.f span { display: block; margin-bottom: 4px; }
 
 /* ---- hero band ---- */
 .hero {
-  background: var(--navy); color: #fff; border-radius: 16px; margin: 20px 0 16px;
-  padding: 22px 24px; display: grid; grid-template-columns: 300px 1fr; gap: 24px;
+  background: var(--navy); color: #fff; border-radius: 16px; margin: 10px 0 12px;
+  padding: 14px 20px; display: grid; grid-template-columns: 360px 1fr; gap: 20px;
   border: 2px solid var(--navy); box-shadow: var(--shadow);
 }
-.hero h1 { color: #fff; font-size: 30px; }
-.hero .hero-sub { color: #bcd2ea; font-size: 15px; margin-bottom: 14px; }
+.hero h1 { color: #fff; font-size: 24px; }
+.hero .hero-sub { color: #bcd2ea; font-size: 15px; margin-bottom: 10px; }
 .hero .hero-sub strong { color: var(--amber); }
 .ring-wrap { display: flex; gap: 18px; align-items: center; }
-.ring { position: relative; width: 168px; height: 168px; flex: 0 0 168px; }
+.ring { position: relative; width: 140px; height: 140px; flex: 0 0 140px; }
 .ring svg { display: block; }
 .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.ring-center b { font-size: 34px; font-weight: 900; color: #fff; line-height: 1; }
+.ring-center b { font-size: 29px; font-weight: 900; color: #fff; line-height: 1; }
 .ring-center span { font-size: 13px; color: #bcd2ea; font-weight: 700; margin-top: 4px; }
 .ring-note { font-size: 14.5px; color: #dce8f5; }
 .ring-note b { color: #fff; }
 .ring-note .good { color: #4ade80; font-weight: 800; }
 .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.hero-stat { background: var(--navy-2); border: 2px solid #2b4d7d; border-radius: 12px; padding: 14px 16px; }
+.hero-stat { background: var(--navy-2); border: 2px solid #2b4d7d; border-radius: 12px; padding: 10px 14px; }
 .hero-stat .k { font-size: 13.5px; font-weight: 700; color: #bcd2ea; }
-.hero-stat .v { font-size: 27px; font-weight: 900; letter-spacing: -0.5px; margin: 2px 0; }
+.hero-stat .v { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; margin: 2px 0; }
 .hero-stat .v.green { color: #4ade80; }
 .hero-stat .v.amber { color: var(--amber); }
 .hero-stat .d { font-size: 13px; color: #dce8f5; }
 .money-story {
   grid-column: 1 / -1; background: var(--amber); color: var(--navy); border-radius: 10px;
-  padding: 12px 16px; font-size: 16px; font-weight: 700; display: flex; gap: 10px; align-items: center;
+  padding: 10px 14px; font-size: 15px; font-weight: 700; display: flex; gap: 10px; align-items: center;
 }
 .money-story .tag { background: var(--navy); color: #fff; border-radius: 6px; padding: 3px 9px; font-size: 13px; white-space: nowrap; }
 
 /* ---- cards & grids ---- */
-.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 12px; }
 .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 16px; }
 .card {
   background: #fff; border: 2px solid var(--navy); border-radius: 14px;
-  padding: 18px 20px; box-shadow: var(--shadow);
+  padding: 14px 18px; box-shadow: var(--shadow);
 }
 .card h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .card h2 .more { font-size: 14px; font-weight: 800; }
+/* Dashboard: ketiga kartu bawah harus muat satu baris judulnya di 1280px. */
+.grid-3 .card h2 { font-size: 18px; white-space: nowrap; }
+.grid-3 .card h2 .more { white-space: nowrap; flex: 0 0 auto; }
+.grid-3 .legend { font-size: 13.5px; }
+/* Kartu donut ikut setinggi kartu tetangga: isi kartu donut dipusatkan vertikal. */
+.grid-3 .card { display: flex; flex-direction: column; }
+.grid-3 .card .donut-flex { flex: 1; }
 .card.tint { background: var(--panel); }
 .card.green-top { border-top: 8px solid var(--emerald); }
 .card.amber-top { border-top: 8px solid var(--amber); }
@@ -152,30 +159,32 @@ td .amt { font-weight: 800; white-space: nowrap; }
 .linklike { background: none; border: none; padding: 0; font: inherit; color: var(--emerald-dark); font-weight: 800; cursor: pointer; text-decoration: underline; }
 
 /* ---- budget bars ---- */
-.bbar { margin: 12px 0; }
-.bbar .bbar-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
-.bbar .track { height: 16px; background: #dbe5ee; border: 2px solid var(--navy); border-radius: 999px; overflow: hidden; }
+.bbar { margin: 8px 0; }
+.bbar .bbar-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.bbar .track { height: 12px; background: #dbe5ee; border: 2px solid var(--navy); border-radius: 999px; overflow: hidden; }
 .bbar .fill { height: 100%; background: var(--emerald); }
 .bbar.over .fill { background: var(--red); }
 .bbar.warn .fill { background: var(--amber); }
 .bbar .bbar-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 /* ---- donut + legend ---- */
-.donut-flex { display: flex; gap: 18px; align-items: center; }
+.donut-flex { display: flex; gap: 14px; align-items: center; }
 .donut-flex svg { flex: 0 0 auto; }
 .legend { list-style: none; margin: 0; padding: 0; font-size: 14.5px; flex: 1; }
-.legend li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid #dbe5ee; }
+.legend li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid #dbe5ee; }
 .legend li:last-child { border-bottom: none; }
 .legend .amt { font-weight: 800; white-space: nowrap; }
 
 /* ---- bills / goals ---- */
-.bill-row, .goal-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #c9d6e3; }
+.bill-row, .goal-row { display: flex; align-items: center; gap: 12px; padding: 5px 0; border-bottom: 1px solid #c9d6e3; }
 .bill-row:last-child, .goal-row:last-child { border-bottom: none; }
 .bill-row .grow, .goal-row .grow { flex: 1; min-width: 0; }
 .bill-row .name, .goal-row .name { font-weight: 800; font-size: 15.5px; }
 .bill-row .sub, .goal-row .sub { font-size: 13.5px; color: var(--muted); }
 .bill-row .due { text-align: right; }
 .bill-row .due b { font-size: 16px; white-space: nowrap; }
+.grid-3 .bill-row .due b { font-size: 15px; }
+.grid-3 .bill-row .pill { padding: 2px 7px; font-size: 12px; }
 .switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
 .switch input { width: 22px; height: 22px; accent-color: var(--emerald); cursor: pointer; }
 .progress { height: 14px; background: #dbe5ee; border: 2px solid var(--navy); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }

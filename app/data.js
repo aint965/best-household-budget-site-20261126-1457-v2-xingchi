@@ -85,6 +85,7 @@ export const TRANSACTIONS_SEED = [
   { id: 't20', date: '2026-11-19', description: 'Langganan streaming keluarga', category: 'hiburan', amount: -99000 },
   { id: 't21', date: '2026-11-20', description: 'Jasa antar paket — freelance Andi', category: 'freelance', amount: 420000 },
   { id: 't22', date: '2026-11-21', description: 'Makan malam — ulang tahun Maya', category: 'makan', amount: -328000 },
+  { id: 't71', date: '2026-11-22', description: 'Makan malam ulang tahun Maya — restoran keluarga besar', category: 'makan', amount: -1150000 },
   { id: 't23', date: '2026-11-22', description: 'Belanja mingguan — stok akhir bulan', category: 'belanja', amount: -598000 },
   { id: 't24', date: '2026-11-23', description: 'Les renang Dimas', category: 'sekolah', amount: -250000 },
   { id: 't25', date: '2026-11-24', description: 'Setor tabungan liburan', category: 'tabungan', amount: -500000 },

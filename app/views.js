@@ -38,7 +38,7 @@ export function dashboard(state) {
   const recent = [...t.list].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 7);
   const topCat = entries[0];
   const story = t.savings >= 0
-    ? `Dari ${fmt(t.income)} yang masuk, keluarga ini menyimpan <b>${fmt(t.savings)}</b> — ${t.rate}% dari pemasukan. Kategori terbesar: <b>${esc(topCat ? topCat.label : '—')}</b> ${topCat ? fmt(topCat.value) : ''}.`
+    ? `Dari ${fmt(t.income)} yang masuk, tersimpan <b>${fmt(t.savings)}</b> (${t.rate}%). Terbesar: <b>${esc(topCat ? topCat.label : '—')}</b> ${topCat ? fmt(topCat.value) : ''}.`
     : `Bulan ini pengeluaran melebihi pemasukan sebesar <b>${fmt(-t.savings)}</b>. Waktunya menahan belanja ${esc(topCat ? topCat.label : '')}.`;
   return `
   <section class="hero">
@@ -46,7 +46,7 @@ export function dashboard(state) {
       <h1>November di Rumah Wijaya</h1>
       <p class="hero-sub">${esc(FAMILY_MEMBERS)} · <strong>${esc(MONTH_LABEL[m])}</strong> · ${t.count} transaksi tercatat</p>
       <div class="ring-wrap">
-        <div class="ring">${savingsRing(t.rate)}<div class="ring-center"><b>${t.rate}%</b><span>ditabung</span></div></div>
+        <div class="ring">${savingsRing(t.rate, 140)}<div class="ring-center"><b>${t.rate}%</b><span>ditabung</span></div></div>
         <p class="ring-note">Dari setiap <b>Rp 100</b> yang masuk, <b class="good">Rp ${t.rate}</b> berhasil disimpan. Target keluarga: <b>25%</b> — ${t.rate >= 25 ? 'tercapai bulan ini.' : 'masih ' + (25 - t.rate) + ' poin lagi.'}</p>
       </div>
     </div>
@@ -64,7 +64,7 @@ export function dashboard(state) {
   <div class="grid-3">
     <section class="card green-top">
       <h2>Ke mana uang pergi <a class="more" href="#/transactions">Semua transaksi →</a></h2>
-      <div class="donut-flex">${spendDonut(entries, spendTotal)}
+      <div class="donut-flex">${spendDonut(entries, spendTotal, 140)}
         <ul class="legend">${entries.slice(0, 6).map((e) => `<li><span><span class="cat-dot" style="background:${e.color}"></span>${esc(e.label)}</span><span class="amt">${esc(fmtShort(e.value))}</span></li>`).join('')}</ul>
       </div>
     </section>
@@ -81,7 +81,7 @@ export function dashboard(state) {
       <h2>Tagihan berikutnya <a class="more" href="#/bills">Semua tagihan →</a></h2>
       ${[...state.bills].sort((a, b) => a.dueDay - b.dueDay).slice(0, 5).map((b) => `
         <div class="bill-row">
-          <div class="grow"><div class="name">${esc(b.name)}</div><div class="sub">Jatuh tempo tiap tanggal ${b.dueDay} · ${esc(b.note)}</div></div>
+          <div class="grow"><div class="name">${esc(b.name)}</div><div class="sub">Jatuh tempo tiap tanggal ${b.dueDay}</div></div>
           <div class="due"><b>${esc(fmt(b.amount))}</b><br>${b.paid ? '<span class="pill green">Lunas</span>' : '<span class="pill amber">Belum dibayar</span>'}</div>
         </div>`).join('')}
     </section>
